@@ -40,7 +40,6 @@ use reqsign_core::Context;
 use reqsign_core::OsEnv;
 use reqsign_core::ProvideCredentialChain;
 use reqsign_core::Signer;
-use reqsign_file_read_tokio::TokioFileRead;
 use url::Url;
 
 use crate::S3_SCHEME;
@@ -950,7 +949,7 @@ impl Builder for S3Builder {
         // The base signer context only carries local config readers. HTTP
         // sending is injected from OperationContext when S3Core signs each
         // operation.
-        let ctx = Context::new().with_file_read(TokioFileRead).with_env(OsEnv);
+        let ctx = Context::new().with_file_read(opendal_core::ReqsignFileReader::default_reader()).with_env(OsEnv);
 
         let mut provider = {
             let mut builder = DefaultCredentialProvider::builder();

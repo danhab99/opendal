@@ -35,7 +35,6 @@ use opendal_core::OperationContext;
 use opendal_core::raw::*;
 use opendal_core::{Buffer, Builder, Capability, Error, ErrorKind, Result};
 use reqsign_core::{Context, OsEnv, ProvideCredentialChain, Signer};
-use reqsign_file_read_tokio::TokioFileRead;
 use reqsign_volcengine_tos::{EnvCredentialProvider, RequestSigner, StaticCredentialProvider};
 
 const TOS_SCHEME: &str = "tos";
@@ -151,7 +150,7 @@ impl Builder for TosBuilder {
         let bucket = config.bucket.clone();
         let root = normalize_root(&config.root.clone().unwrap_or_default());
 
-        let ctx = Context::new().with_file_read(TokioFileRead).with_env(OsEnv);
+        let ctx = Context::new().with_file_read(opendal_core::ReqsignFileReader::default_reader()).with_env(OsEnv);
 
         let mut provider = ProvideCredentialChain::new().push(EnvCredentialProvider::new());
 

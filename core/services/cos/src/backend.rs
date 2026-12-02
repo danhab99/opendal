@@ -24,7 +24,6 @@ use log::debug;
 use reqsign_core::Context;
 use reqsign_core::OsEnv;
 use reqsign_core::Signer;
-use reqsign_file_read_tokio::TokioFileRead;
 use reqsign_tencent_cos::DefaultCredentialProvider;
 use reqsign_tencent_cos::RequestSigner;
 use reqsign_tencent_cos::StaticCredentialProvider;
@@ -197,7 +196,7 @@ impl Builder for CosBuilder {
 
         let os_env = OsEnv;
         let ctx = Context::new()
-            .with_file_read(TokioFileRead)
+            .with_file_read(opendal_core::ReqsignFileReader::default_reader())
             .with_env(os_env);
 
         let mut credential = if self.config.disable_config_load {

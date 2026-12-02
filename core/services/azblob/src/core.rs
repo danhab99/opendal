@@ -99,7 +99,7 @@ impl AzblobCore {
     fn signer(&self, ctx: &OperationContext) -> Signer<Credential> {
         self.signer.clone().with_context(
             Context::new()
-                .with_file_read(reqsign_file_read_tokio::TokioFileRead)
+                .with_file_read(opendal_core::ReqsignFileReader::default_reader())
                 .with_http_send(ctx.http_transport().clone())
                 .with_env(reqsign_core::OsEnv),
         )

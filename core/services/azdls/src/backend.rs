@@ -30,7 +30,6 @@ use reqsign_core::OsEnv;
 use reqsign_core::ProvideCredentialChain;
 use reqsign_core::Signer;
 use reqsign_core::StaticEnv;
-use reqsign_file_read_tokio::TokioFileRead;
 
 use super::AZDLS_SCHEME;
 use super::config::AzdlsConfig;
@@ -303,7 +302,7 @@ impl Builder for AzdlsBuilder {
 
         let os_env = OsEnv;
         let ctx = Context::new()
-            .with_file_read(TokioFileRead)
+            .with_file_read(opendal_core::ReqsignFileReader::default_reader())
             .with_env(StaticEnv {
                 home_dir: os_env.home_dir(),
                 envs,

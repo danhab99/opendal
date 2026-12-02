@@ -26,7 +26,6 @@ use reqsign_core::ProvideCredential;
 use reqsign_core::ProvideCredentialChain;
 use reqsign_core::Signer;
 use reqsign_core::StaticEnv;
-use reqsign_file_read_tokio::TokioFileRead;
 use reqsign_google::Credential;
 use reqsign_google::DefaultCredentialProvider;
 use reqsign_google::FileCredentialProvider;
@@ -282,7 +281,7 @@ impl Builder for GcsBuilder {
         envs.insert("GOOGLE_SCOPE".to_string(), scope.clone());
 
         let ctx = Context::new()
-            .with_file_read(TokioFileRead)
+            .with_file_read(opendal_core::ReqsignFileReader::default_reader())
             .with_env(StaticEnv {
                 home_dir: os_env.home_dir(),
                 envs,

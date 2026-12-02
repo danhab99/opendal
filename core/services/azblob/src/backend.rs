@@ -30,7 +30,6 @@ use reqsign_core::Context;
 use reqsign_core::OsEnv;
 use reqsign_core::ProvideCredentialChain;
 use reqsign_core::Signer;
-use reqsign_file_read_tokio::TokioFileRead;
 use sha2::Digest;
 use sha2::Sha256;
 
@@ -374,7 +373,7 @@ impl Builder for AzblobBuilder {
             }
         };
 
-        let ctx = Context::new().with_file_read(TokioFileRead).with_env(OsEnv);
+        let ctx = Context::new().with_file_read(opendal_core::ReqsignFileReader::default_reader()).with_env(OsEnv);
 
         let mut credential_providers =
             ProvideCredentialChain::new().push(DefaultCredentialProvider::new());

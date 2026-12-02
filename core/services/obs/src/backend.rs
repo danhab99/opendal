@@ -28,7 +28,6 @@ use reqsign_core::Context;
 use reqsign_core::OsEnv;
 use reqsign_core::ProvideCredentialChain;
 use reqsign_core::Signer;
-use reqsign_file_read_tokio::TokioFileRead;
 use reqsign_huaweicloud_obs::EnvCredentialProvider;
 use reqsign_huaweicloud_obs::RequestSigner;
 use reqsign_huaweicloud_obs::StaticCredentialProvider;
@@ -176,7 +175,7 @@ impl Builder for ObsBuilder {
         };
         debug!("backend use endpoint {}", endpoint);
 
-        let ctx = Context::new().with_file_read(TokioFileRead).with_env(OsEnv);
+        let ctx = Context::new().with_file_read(opendal_core::ReqsignFileReader::default_reader()).with_env(OsEnv);
 
         let mut provider = ProvideCredentialChain::new().push(EnvCredentialProvider::new());
 

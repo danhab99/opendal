@@ -39,7 +39,12 @@ opendal-core = { path = "../../core", version = "0.59.5", default-features = fal
 ] }
 quick-xml = { workspace = true, features = ["serialize", "overlapped-lists"] }
 reqsign-core = { version = "3.2.0", default-features = false }
-reqsign-file-read-tokio = { version = "3.0.3", default-features = false }
 reqsign-volcengine-tos = "3.1.1"
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+
+[features]
+default = ["file-read-tokio"]
+# Read credential files with reqsign's tokio reader unless the application
+# installs its own with `opendal_core::ReqsignFileReader::install_default`.
+file-read-tokio = ["opendal-core/reqsign-file-read-tokio"]

@@ -43,7 +43,6 @@ percent-encoding = "2"
 prost = { version = "0.14.3", default-features = false }
 prost-types = { version = "0.14.3", default-features = false }
 reqsign-core = { version = "3.2.0", default-features = false }
-reqsign-file-read-tokio = { version = "3.0.0", default-features = false }
 reqsign-google = { version = "3.0.3", default-features = false }
 serde = { workspace = true, features = ["derive"] }
 tonic = { version = "0.14.5", default-features = false, features = [
@@ -56,3 +55,9 @@ tonic-prost = { version = "0.14.5", default-features = false }
 
 [dev-dependencies]
 serde_json = { workspace = true }
+
+[features]
+default = ["file-read-tokio"]
+# Read credential files with reqsign's tokio reader unless the application
+# installs its own with `opendal_core::ReqsignFileReader::install_default`.
+file-read-tokio = ["opendal-core/reqsign-file-read-tokio"]

@@ -28,7 +28,6 @@ use reqsign_core::Env as _;
 use reqsign_core::OsEnv;
 use reqsign_core::Signer;
 use reqsign_core::StaticEnv;
-use reqsign_file_read_tokio::TokioFileRead;
 
 use super::AZFILE_SCHEME;
 use super::config::AzfileConfig;
@@ -209,7 +208,7 @@ impl Builder for AzfileBuilder {
 
         let os_env = OsEnv;
         let ctx = Context::new()
-            .with_file_read(TokioFileRead)
+            .with_file_read(opendal_core::ReqsignFileReader::default_reader())
             .with_env(StaticEnv {
                 home_dir: os_env.home_dir(),
                 envs,

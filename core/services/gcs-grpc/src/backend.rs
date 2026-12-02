@@ -21,7 +21,6 @@ use std::sync::Arc;
 use log::debug;
 use reqsign_core::Env as _;
 use reqsign_core::{Context, OsEnv, ProvideCredential, ProvideCredentialChain, Signer, StaticEnv};
-use reqsign_file_read_tokio::TokioFileRead;
 use reqsign_google::{
     Credential, DefaultCredentialProvider, FileCredentialProvider, RequestSigner,
     StaticCredentialProvider, TokenCredentialProvider, VmMetadataCredentialProvider,
@@ -178,7 +177,7 @@ impl Builder for GcsGrpcBuilder {
         let mut envs = os_env.vars();
         envs.insert("GOOGLE_SCOPE".to_string(), scope.clone());
         let ctx = Context::new()
-            .with_file_read(TokioFileRead)
+            .with_file_read(opendal_core::ReqsignFileReader::default_reader())
             .with_env(StaticEnv {
                 home_dir: os_env.home_dir(),
                 envs,

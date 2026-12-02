@@ -31,6 +31,11 @@ pub use http_transport::HttpTransport;
 pub use http_transport::HttpTransporter;
 pub use http_transport::HttpUri;
 
+#[cfg(feature = "reqsign")]
+mod reqsign_file_read;
+#[cfg(feature = "reqsign")]
+pub use reqsign_file_read::ReqsignFileReader;
+
 mod entry;
 pub use entry::Entry;
 

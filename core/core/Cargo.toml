@@ -57,6 +57,11 @@ executors-tokio = ["tokio/rt"]
 # default so local-only services (memory, fs, ...) don't pull in reqsign-core.
 reqsign = ["dep:reqsign-core"]
 
+# Fall back to reqsign's tokio file reader for credential files when the
+# application installs none (see `ReqsignFileReader`). Signing services turn
+# it on by default; turn it off to build them without tokio's runtime.
+reqsign-file-read-tokio = ["reqsign", "dep:reqsign-file-read-tokio"]
+
 # Deprecated: memory service is always enabled.
 services-memory = []
 
@@ -77,6 +82,7 @@ md-5 = "0.11.0"
 percent-encoding = "2"
 quick-xml = { workspace = true, features = ["serialize", "overlapped-lists"] }
 reqsign-core = { version = "3.2.0", default-features = false, optional = true }
+reqsign-file-read-tokio = { version = "3.0.6", default-features = false, optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 tokio = { workspace = true, features = ["macros", "io-util"] }

@@ -85,7 +85,12 @@ reqsign-core = { version = "3.2.0", default-features = false, optional = true }
 reqsign-file-read-tokio = { version = "3.0.6", default-features = false, optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
-tokio = { workspace = true, features = ["macros", "io-util"] }
+# Only the features that run on tokio need it: the tokio executor and the
+# blocking operator. The rest of opendal-core doesn't use tokio.
+tokio = { workspace = true, features = [
+  "macros",
+  "io-util",
+], optional = true }
 url = { workspace = true }
 uuid = { workspace = true, features = ["serde", "v4"] }
 

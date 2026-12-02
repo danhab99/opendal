@@ -163,7 +163,9 @@ impl OneDriveCore {
 
 // OneDrive copy action is asynchronous. We query an endpoint and wait 1 second.
 // This is the maximum attempts we will wait.
+#[cfg(feature = "copy")]
 const MAX_MONITOR_ATTEMPT: i32 = 3600;
+#[cfg(feature = "copy")]
 const MONITOR_WAIT_SECOND: u64 = 1;
 
 // OneDrive API parameters allows using with a parameter of:
@@ -533,6 +535,7 @@ impl OneDriveCore {
         ctx.http_transport().send(request).await
     }
 
+    #[cfg(feature = "copy")]
     /// Initialize a copy
     ///
     /// * `source` - the path to the source folder without the root
@@ -626,6 +629,7 @@ impl OneDriveCore {
         }
     }
 
+    #[cfg(feature = "copy")]
     pub(crate) async fn wait_until_complete(
         &self,
         ctx: &OperationContext,

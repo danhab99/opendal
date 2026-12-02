@@ -137,7 +137,7 @@ impl Builder for OnedriveBuilder {
             #[cfg(target_pointer_width = "64")]
             // Read more at https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa#individualfilesize
             write_total_max_size: Some(250 * 1024 * 1024 * 1024), // 250GB
-            copy: true,
+            copy: cfg!(feature = "copy"),
             rename: true,
 
             stat: true,
@@ -222,7 +222,10 @@ impl Service for OnedriveBackend {
     type Writer = oio::OneShotWriter<OneDriveWriter>;
     type Lister = oio::PageLister<OneDriveLister>;
     type Deleter = oio::OneShotDeleter<OneDriveDeleter>;
+    #[cfg(feature = "copy")]
     type Copier = oio::OneShotCopier;
+    #[cfg(not(feature = "copy"))]
+    type Copier = ();
     type Composer = ();
 
     fn info(&self) -> ServiceInfo {
@@ -296,6 +299,21 @@ impl Service for OnedriveBackend {
         Ok(output)
     }
 
+    #[cfg(not(feature = "copy"))]
+    fn copy(
+        &self,
+        _ctx: &OperationContext,
+        _from: &str,
+        _to: &str,
+        _args: OpCopy,
+    ) -> Result<Self::Copier> {
+        Err(Error::new(
+            ErrorKind::Unsupported,
+            "copy needs opendal-service-onedrive's `copy` feature",
+        ))
+    }
+
+    #[cfg(feature = "copy")]
     fn copy(
         &self,
         ctx: &OperationContext,

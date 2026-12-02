@@ -177,6 +177,7 @@ pub struct OneDrivePatchRequestBody {
     pub name: String,
 }
 
+#[cfg(any(feature = "copy", test))]
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OneDriveMonitorStatus {
